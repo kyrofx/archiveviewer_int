@@ -1,0 +1,20 @@
+{
+  "activeDownloads": {
+    "19bac56bc953a1a14b48c87ff854910e": {
+      "id": "19bac56bc953a1a14b48c87ff854910e",
+      "url": "https://n2.coomer.st/data/04/79/0479043f09c5546ddcae5cac298dfe10b79d1373bd31b27fce0c3032ae77be00.mp4?f=0hy93n9a07wpg20wnn6d8_source.mp4",
+      "filename": "hello1.mp4",
+      "folder": "",
+      "filepath": "/Users/kyro64/downloader/downloads/hello1.mp4",
+      "progress": 100,
+      "totalSize": 344094872,
+      "downloadedSize": 344094872,
+      "status": "completed",
+      "createdAt": "2025-09-14T07:15:14.469Z",
+      "completedAt": "2025-09-14T07:16:06.056Z",
+      "fileSize": 344094872,
+      "mimeType": "video/mp4"
+    }
+  },
+  "downloadQueue": []
+}

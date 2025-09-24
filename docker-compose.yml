@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  file-downloader:
+    build: .
+    ports:
+      - "3001:3001"
+    volumes:
+      - /Volumes/ARCHIVE_1tb:/app/downloads
+      - ./public:/app/public
+      - .:/app
+      - /app/node_modules
+    environment:
+      - PORT=3001
+      - DOWNLOAD_DIR=/app/downloads
+      - ARCHIVE_DIR=/app/downloads
+      - NODE_ENV=development
+    restart: unless-stopped
+    container_name: file-downloader-app
+    command: npm start

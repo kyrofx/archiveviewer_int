@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Archive Viewer</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="style.css?v=2024" rel="stylesheet">
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="File Downloader Pro">
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+    <link rel="icon" type="image/png" href="/icons/icon-32x32.png">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1><i class="fas fa-archive"></i> Archive Viewer</h1>
+                    <p class="subtitle">Browse and view ktoolbox archived content</p>
+                </div>
+                <div class="header-right">
+                    <button id="darkModeToggle" class="btn btn-secondary">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button id="logoutBtn" class="btn btn-danger" style="display: none;">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Filter Section -->
+            <section class="filter-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-filter"></i> Filter Archive</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="filter-container">
+                            <div class="filter-group">
+                                <label for="searchInput">Search</label>
+                                <input type="text" id="searchInput" placeholder="Search by title or content..." class="filter-input">
+                            </div>
+                            <div class="filter-group">
+                                <label for="serviceFilter">Service</label>
+                                <select id="serviceFilter" class="filter-select">
+                                    <option value="">All Services</option>
+                                    <option value="onlyfans">OnlyFans</option>
+                                    <option value="patreon">Patreon</option>
+                                    <option value="fansly">Fansly</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label for="mediaTypeFilter">Media Type</label>
+                                <select id="mediaTypeFilter" class="filter-select">
+                                    <option value="">All Media</option>
+                                    <option value="video">Videos Only</option>
+                                    <option value="image">Images Only</option>
+                                    <option value="attachment">With Attachments</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label for="sortFilter">Sort By</label>
+                                <select id="sortFilter" class="filter-select">
+                                    <option value="newest">Newest First</option>
+                                    <option value="oldest">Oldest First</option>
+                                    <option value="title">Title A-Z</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="filter-actions">
+                            <button id="applyFilters" class="btn btn-primary">
+                                <i class="fas fa-filter"></i> Apply Filters
+                            </button>
+                            <button id="clearFilters" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> Clear All
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Archive Content Section -->
+            <section class="archive-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-users"></i> Archive Content</h2>
+                        <div class="header-actions">
+                            <div class="view-toggle">
+                                <button class="btn btn-secondary" id="gridViewBtn">
+                                    <i class="fas fa-th"></i> Grid
+                                </button>
+                                <button class="btn btn-secondary active" id="listViewBtn">
+                                    <i class="fas fa-list"></i> List
+                                </button>
+                            </div>
+                            <button class="btn btn-secondary" id="refreshBtn">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="breadcrumb" id="breadcrumb">
+                            <span class="breadcrumb-item active" data-path="">
+                                <i class="fas fa-home"></i> Archive Home
+                            </span>
+                        </div>
+                        <div id="archiveContent" class="archive-content">
+                            <div class="loading">
+                                <i class="fas fa-spinner fa-spin"></i> Loading archive...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Post Viewer Modal -->
+        <div id="postModal" class="modal">
+            <div class="modal-content modal-large">
+                <div class="modal-header">
+                    <div class="post-header">
+                        <div class="user-info">
+                            <h3 id="modalUserName">User</h3>
+                            <span id="modalService" class="service-badge">OnlyFans</span>
+                        </div>
+                        <div class="post-meta">
+                            <span id="modalDate">Date</span>
+                        </div>
+                    </div>
+                    <button class="modal-close" id="closePostModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="post-content">
+                        <div class="post-title" id="modalPostTitle"></div>
+                        <div class="post-description" id="modalPostContent"></div>
+                        <div class="media-viewer" id="mediaViewer"></div>
+                        <div class="attachments-list" id="attachmentsList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Login Modal -->
+        <div id="loginModal" class="modal show">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-lock"></i> Login Required</h3>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <input type="text" id="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" required>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2024 Archive Viewer - ktoolbox Content Browser</p>
+                <div class="footer-links">
+                    <span class="archive-stats" id="archiveStats">Loading archive statistics...</span>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Notification -->
+        <div id="notification" class="notification"></div>
+    </div>
+
+    <script src="script.js?v=2024"></script>
+</body>
+</html>
